@@ -1,21 +1,12 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useTransactionStore } from '@/stores/transactionStore';
+import { useTransactionStore, selectCategoryChartData } from '@/stores/transactionStore';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 import { motion } from 'framer-motion';
 import { Wallet } from 'lucide-react';
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#ff4d4d', '#4ddbff', '#b3ff4d'];
 export function CategoryChart() {
-  const transactions = useTransactionStore(state => state.transactions);
-  const chartData = useMemo(() => {
-    const expenseByCategory = transactions
-      .filter(t => t.type === 'expense')
-      .reduce((acc, t) => {
-        acc[t.category] = (acc[t.category] || 0) + t.amount;
-        return acc;
-      }, {} as Record<string, number>);
-    return Object.entries(expenseByCategory).map(([name, value]) => ({ name, value }));
-  }, [transactions]);
+  const chartData = useTransactionStore(selectCategoryChartData);
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
       <Card className="border-none shadow-sm hover:shadow-md transition-shadow duration-300 bg-card/80 backdrop-blur-sm">
