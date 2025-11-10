@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useTransactionStore, selectMetrics } from '@/stores/transactionStore';
+import { useTransactionStore } from '@/stores/transactionStore';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUp, Banknote } from 'lucide-react';
 const formatCurrency = (amount: number) => {
@@ -11,7 +11,20 @@ const formatCurrency = (amount: number) => {
   }).format(amount);
 };
 export function DashboardMetrics() {
-  const { totalIncome, totalExpenses, balance } = useTransactionStore(selectMetrics);
+  const transactions = useTransactionStore(state => state.transactions);
+  const { totalIncome, totalExpenses, balance } = useMemo(() => {
+    const income = transactions
+      .filter(t => t.type === 'income')
+      .reduce((sum, t) => sum + t.amount, 0);
+    const expenses = transactions
+      .filter(t => t.type === 'expense')
+      .reduce((sum, t) => sum + t.amount, 0);
+    return {
+      totalIncome: income,
+      totalExpenses: expenses,
+      balance: income - expenses,
+    };
+  }, [transactions]);
   const metrics = [
     { title: "Current Balance", value: formatCurrency(balance), icon: Banknote, color: "text-blue-500" },
     { title: "Total Income", value: formatCurrency(totalIncome), icon: ArrowUp, color: "text-green-500" },

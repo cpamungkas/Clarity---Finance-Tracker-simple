@@ -101,6 +101,8 @@ export default {
   				DEFAULT: 'hsl(var(--primary))',
   				foreground: 'hsl(var(--primary-foreground))'
   			},
+            income: 'hsl(var(--income))',
+            expense: 'hsl(var(--expense))',
   			border: 'hsl(var(--border))',
   			ring: 'hsl(var(--ring))',
   			card: {
