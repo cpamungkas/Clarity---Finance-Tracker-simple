@@ -2,7 +2,7 @@
 
 A minimalist personal finance tracker designed for clarity and ease of use, focusing on a clean and visually appealing interface.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cpamungkas/Clarity---Finance-Tracker-simple)
 
 Clarity is a minimalist personal finance tracker designed with a focus on simplicity, visual elegance, and an effortless user experience. Built as a single-page application, it allows users to track their income and expenses without the complexity of traditional finance apps. The entire design philosophy is 'less is more', using generous white space, a limited and calming color palette, and fluid animations to create a serene and focused environment for managing personal finances.
 
@@ -91,4 +91,4 @@ This project is optimized for deployment on the Cloudflare network.
 
 Click the button below to deploy this project directly to your Cloudflare account.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cpamungkas/Clarity---Finance-Tracker-simple)
